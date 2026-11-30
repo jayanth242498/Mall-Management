@@ -1,7 +1,3 @@
-# AI Interaction Log - Student Queries
-# Project: Mall Management System (Athlone Town Centre)
-# Note: Prompts asked by the student while designing and implementing the Java code.
-
 1. "I am building a Mall Management System in Java for my project. What classes and interfaces should I create to model retail shops, restaurants, and leasing?"
 
 2. "How do I make my StoreUnit fields private and provide getters so my class is properly encapsulated?"
