@@ -1,0 +1,43 @@
+# AI Interaction Log - Student Queries
+# Project: Mall Management System (Athlone Town Centre)
+# Note: Prompts asked by the student while designing and implementing the Java code.
+
+1. "I am building a Mall Management System in Java for my project. What classes and interfaces should I create to model retail shops, restaurants, and leasing?"
+
+2. "How do I make my StoreUnit fields private and provide getters so my class is properly encapsulated?"
+
+3. "In my StoreUnit class, how do I use this() constructor chaining so that passing only unitCode sets a default mall wing?"
+
+4. "How do I declare StoreUnit as a sealed abstract class that only permits RetailShop and RestaurantOutlet to extend it?"
+
+5. "In RestaurantOutlet, how do I use super(unitCode, wing) in my constructor, and how do I call super.calculateMonthlyRent() inside my overridden rent method?"
+
+6. "How do I create an enum MallWing where each constant like NORTH_ATRIUM or FOOD_COURT has its own square meter rate and a getter?"
+
+7. "In my Leasable interface, how do I add a default method for generating an invoice and a private helper method for currency formatting?"
+
+8. "How do I implement defensive copying for java.util.Date in my TenantProfile constructor and getter so the contract date cannot be modified externally?"
+
+9. "How do I create a Java Record called LeaseReceipt with fields for receiptId, unitCode, area, and totalPaid?"
+
+10. "How do I create a custom checked exception MallCapacityExceededException and throw it when activeUnits reaches maxUnits?"
+
+11. "In my CLI menu, how should I use try-catch to catch MallCapacityExceededException and print an error message without crashing the loop?"
+
+12. "How do I create an unchecked exception InvalidLeaseTermException that extends RuntimeException for invalid lease months?"
+
+13. "How do I use varargs StoreUnit... units in my registerUnits method so I can add multiple store units at once?"
+
+14. "In MallManagementSystem, how do I filter active store units by MallWing using a Predicate lambda and Java streams?"
+
+15. "How do I use method references like StoreUnit::getUnitSummary and System.out::println in my stream pipeline?"
+
+16. "How do I write a switch expression with pattern matching on StoreUnit that checks for RestaurantOutlet and RetailShop without needing casting?"
+
+17. "How do I write Java 27 primitive pattern matching with a when guard in switch for my categorizeLeaseMonths method?"
+
+18. "In generateMonthlyLedger, how do I use StringBuilder to loop through my LeaseReceipt array and format a monthly summary?"
+
+19. "How do I compile and run my Java project from the Mac terminal with preview features enabled using javac --enable-preview --release 27?"
+
+20. "How do I draw a UML class diagram for my classes, interfaces, records, and enums for my project report?"

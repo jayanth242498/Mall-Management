@@ -24,7 +24,8 @@ public class MallManagementSystem {
     public void registerUnits(StoreUnit... units) throws MallCapacityExceededException {
         for (var u : units) {
             if (activeUnits.size() >= maxUnits) {
-                throw new MallCapacityExceededException("Cannot lease " + u.getUnitCode() + ": Mall is at full occupancy!");
+                throw new MallCapacityExceededException(
+                        "Cannot lease " + u.getUnitCode() + ": Mall is at full occupancy!");
             }
             activeUnits.add(u);
         }
@@ -34,25 +35,25 @@ public class MallManagementSystem {
         Predicate<StoreUnit> wingFilter = u -> u.getWing() == targetWing;
         System.out.println("\n--- Store Units in " + targetWing + " ---");
         activeUnits.stream()
-                   .filter(wingFilter)
-                   .map(StoreUnit::getUnitSummary)
-                   .forEach(System.out::println);
+                .filter(wingFilter)
+                .map(StoreUnit::getUnitSummary)
+                .forEach(System.out::println);
     }
 
     public String inspectUnitCategory(StoreUnit unit) {
         return switch (unit) {
             case RestaurantOutlet r -> "Food & Dining Outlet (" + r.getUnitCode() + ")";
-            case RetailShop s       -> "General Retail Shop (" + s.getUnitCode() + ")";
+            case RetailShop s -> "General Retail Shop (" + s.getUnitCode() + ")";
         };
     }
 
     // Java 27 primitive switch pattern matching (JEP 532)
     public String categorizeLeaseMonths(int months) {
         return switch (months) {
-            case int m when m <= 0  -> throw new InvalidLeaseTermException("Lease months must be positive: " + m);
-            case 1                  -> "Pop-Up Short Lease (1 month)";
+            case int m when m <= 0 -> throw new InvalidLeaseTermException("Lease months must be positive: " + m);
+            case 1 -> "Pop-Up Short Lease (1 month)";
             case int m when m <= 12 -> "Standard Annual Lease (" + m + " months)";
-            case int m              -> "Anchor Multi-Year Lease (" + m + " months - eligible for 10% loyalty rebate)";
+            case int m -> "Anchor Multi-Year Lease (" + m + " months - eligible for 10% loyalty rebate)";
         };
     }
 
@@ -60,10 +61,10 @@ public class MallManagementSystem {
         var sb = new StringBuilder("\n=== MONTHLY LEASE LEDGER ===\n");
         for (LeaseReceipt r : receipts) {
             sb.append("Receipt #").append(r.receiptId())
-              .append(" | Unit: ").append(r.unitCode())
-              .append(" | Area: ").append(r.areaSqMeters()).append(" sqm")
-              .append(" | Paid: EUR ").append(String.format("%.2f", r.totalPaid()))
-              .append("\n");
+                    .append(" | Unit: ").append(r.unitCode())
+                    .append(" | Area: ").append(r.areaSqMeters()).append(" sqm")
+                    .append(" | Paid: EUR ").append(String.format("%.2f", r.totalPaid()))
+                    .append("\n");
         }
         return sb.toString();
     }
@@ -80,15 +81,14 @@ public class MallManagementSystem {
         // Pre-load sample units via varargs
         try {
             mall.registerUnits(
-                new RetailShop("SHOP-101", MallWing.NORTH_ATRIUM),
-                new RestaurantOutlet("FOOD-204", MallWing.FOOD_COURT, true)
-            );
+                    new RetailShop("SHOP-101", MallWing.NORTH_ATRIUM),
+                    new RestaurantOutlet("FOOD-204", MallWing.FOOD_COURT, true));
         } catch (MallCapacityExceededException e) {
             System.err.println(e.getMessage());
         }
 
         String menu = """
-                
+
                 === ATHLONE TOWN CENTRE MALL SYSTEM ===
                 1. Lease a Retail Shop
                 2. Lease a Restaurant Outlet
@@ -130,7 +130,8 @@ public class MallManagementSystem {
                     }
                     case "3" -> {
                         for (StoreUnit u : mall.activeUnits) {
-                            System.out.println(mall.inspectUnitCategory(u) + " -> 50sqm Rent: " + u.getFormattedLeaseInvoice(50.0));
+                            System.out.println(mall.inspectUnitCategory(u) + " -> 50sqm Rent: "
+                                    + u.getFormattedLeaseInvoice(50.0));
                         }
                     }
                     case "4" -> mall.printUnitsByWing(MallWing.FOOD_COURT);
@@ -141,8 +142,8 @@ public class MallManagementSystem {
                     }
                     case "6" -> {
                         LeaseReceipt[] receipts = {
-                            new LeaseReceipt("L01", "SHOP-101", 50.0, 2250.00),
-                            new LeaseReceipt("L02", "FOOD-204", 50.0, 3500.00)
+                                new LeaseReceipt("L01", "SHOP-101", 50.0, 2250.00),
+                                new LeaseReceipt("L02", "FOOD-204", 50.0, 3500.00)
                         };
                         System.out.println(mall.generateMonthlyLedger(receipts));
                     }
