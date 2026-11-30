@@ -2,3 +2,5 @@
 .DS_Store
 ~$*
 *.py
+*.docx
+report_assets/
